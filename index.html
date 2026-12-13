@@ -1,980 +1,882 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meow-y Christmas & Annual Review · 喵嗚聖誕年度回顧</title>
-  <!-- Load Tailwind CSS for responsive layout and utility classes -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Google Fonts: Noto Sans TC, Noto Serif TC, and Caveat for cozy handwritten accents -->
+  <title>Meow-ry Christmas &amp; Annual Review 2026 🎄🐱</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FFFDF9',
-            creamWarm: '#FAF3E8',
-            pine: '#1E4D3B',
-            pineDark: '#133427',
-            holly: '#C83E4D',
-            hollyDark: '#A32D3A',
-            gold: '#D4A346',
-            goldLight: '#F3DFB0',
-            pawPink: '#F7C6CE',
-            pawDeep: '#E298A6',
-            ink: '#2A2421',
-            muted: '#6E6259'
-          },
-          fontFamily: {
-            sans: ['"Noto Sans TC"', 'sans-serif'],
-            serif: ['"Noto Serif TC"', 'serif'],
-            script: ['"Caveat"', 'cursive']
-          },
-          boxShadow: {
-            cozy: '0 12px 32px -8px rgba(30, 77, 59, 0.12), 0 4px 12px -4px rgba(200, 62, 77, 0.08)',
-            polaroid: '0 14px 28px -6px rgba(42, 36, 33, 0.14), 0 4px 10px -2px rgba(42, 36, 33, 0.06)'
-          }
-        }
-      }
-    };
-  </script>
-
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
-    /* Smooth scrolling and base cozy styling */
+    :root {
+      --bg-cream: #fffaf3;
+      --bg-card: #ffffff;
+      --bg-blush: #fff1ec;
+      --ink-main: #2b2320;
+      --ink-muted: #6e5c55;
+      --xmas-red: #c83e37;
+      --xmas-red-dark: #9e2a24;
+      --xmas-green: #2c6e49;
+      --xmas-green-soft: #e6f2eb;
+      --gold: #d99b26;
+      --gold-soft: #fff6df;
+      --border-soft: #f0dfd6;
+      --shadow-card: 0 12px 30px rgba(73, 41, 29, 0.08);
+      --shadow-hover: 0 18px 38px rgba(73, 41, 29, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html {
       scroll-behavior: smooth;
-      background-color: #FFFDF9;
-      color: #2A2421;
     }
 
     body {
-      background-color: #FFFDF9;
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(247, 198, 206, 0.22) 0%, transparent 38%),
-        radial-gradient(circle at 88% 18%, rgba(212, 163, 70, 0.16) 0%, transparent 40%),
-        radial-gradient(circle at 82% 72%, rgba(30, 77, 59, 0.09) 0%, transparent 42%),
-        radial-gradient(circle at 18% 85%, rgba(200, 62, 77, 0.09) 0%, transparent 40%);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(200, 62, 55, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 16%, rgba(44, 110, 73, 0.09), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(217, 155, 38, 0.08), transparent 45%),
+        var(--bg-cream);
+      color: var(--ink-main);
+      line-height: 1.7;
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
-    /* Subtle paper grain & festive dashed border accent */
-    .cozy-card {
-      background: rgba(255, 253, 249, 0.94);
-      backdrop-filter: blur(8px);
-      border: 1.5px solid rgba(212, 163, 70, 0.35);
-      border-radius: 1.5rem;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    /* Gentle snow & cat-paw background layer */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
     }
 
-    .cozy-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(200, 62, 77, 0.45);
-      box-shadow: 0 20px 40px -12px rgba(30, 77, 59, 0.16), 0 8px 18px -6px rgba(200, 62, 77, 0.12);
-    }
-
-    /* Polaroid photo frame styling */
-    .polaroid {
-      background: #FFFFFF;
-      padding: 0.75rem 0.75rem 1.25rem 0.75rem;
-      border-radius: 1rem;
-      border: 1px solid rgba(212, 163, 70, 0.28);
-      box-shadow: 0 14px 28px -6px rgba(42, 36, 33, 0.14), 0 4px 10px -2px rgba(42, 36, 33, 0.06);
-      transition: transform 0.3s ease;
-    }
-
-    .polaroid:hover {
-      transform: rotate(0deg) scale(1.015);
-    }
-
-    /* Washi tape decorative strip */
-    .washi-tape {
+    .flake {
       position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-2deg);
-      width: 84px;
-      height: 22px;
-      border-radius: 4px;
-      opacity: 0.88;
-      z-index: 10;
+      top: -24px;
+      color: rgba(200, 62, 55, 0.22);
+      user-select: none;
+      animation: fall linear infinite;
     }
 
-    /* Floating & gentle sway animations */
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(2deg); }
-    }
-
-    @keyframes bellSwing {
-      0%, 100% { transform: rotate(0deg); }
-      20% { transform: rotate(10deg); }
-      40% { transform: rotate(-8deg); }
-      60% { transform: rotate(5deg); }
-      80% { transform: rotate(-3deg); }
-    }
-
-    @keyframes snowFall {
+    @keyframes fall {
       0% {
-        transform: translateY(-10vh) translateX(0px) rotate(0deg);
+        transform: translateY(-24px) rotate(0deg);
         opacity: 0;
       }
-      15% {
+      12% {
+        opacity: 0.9;
+      }
+      90% {
         opacity: 0.85;
       }
-      85% {
-        opacity: 0.8;
-      }
       100% {
-        transform: translateY(105vh) translateX(28px) rotate(360deg);
+        transform: translateY(105vh) rotate(320deg);
         opacity: 0;
       }
     }
 
-    @keyframes popPaw {
-      0% { transform: scale(0.4) rotate(-15deg); opacity: 0.95; }
-      60% { transform: scale(1.15) rotate(6deg); opacity: 0.9; }
-      100% { transform: scale(1.4) rotate(12deg) translateY(-18px); opacity: 0; }
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 84px;
     }
 
-    .animate-float {
-      animation: gentleFloat 4.2s ease-in-out infinite;
+    /* Top Christmas Cat Banner */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 10px 18px;
+      box-shadow: 0 6px 18px rgba(73, 41, 29, 0.05);
+      margin-bottom: 28px;
     }
 
-    .bell-interactive:hover .bell-svg {
-      transform-origin: top center;
-      animation: bellSwing 0.85s ease-in-out;
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-weight: 600;
+      color: var(--xmas-red);
+      font-size: 0.98rem;
     }
 
-    .snowflake {
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-red {
+      background: var(--xmas-red);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(200, 62, 55, 0.25);
+    }
+
+    .btn-red:hover {
+      background: var(--xmas-red-dark);
+    }
+
+    .btn-green {
+      background: var(--xmas-green-soft);
+      color: var(--xmas-green);
+      border: 1.5px solid rgba(44, 110, 73, 0.22);
+    }
+
+    .btn-green:hover {
+      background: #d6eadf;
+    }
+
+    /* Hero Card */
+    .hero {
+      position: relative;
+      background: linear-gradient(145deg, #ffffff 0%, #fff4ee 62%, #eef7f1 100%);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 40px 28px 36px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 36px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--xmas-red) 0 24px,
+        #fff 24px 36px,
+        var(--xmas-green) 36px 60px,
+        #fff 60px 72px
+      );
+    }
+
+    .cat-mascot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      border: 3px solid var(--gold);
+      font-size: 3.1rem;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(217, 155, 38, 0.2);
+      animation: catBob 3s ease-in-out infinite;
+    }
+
+    @keyframes catBob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--xmas-red);
+      color: #fff;
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-size: clamp(1.9rem, 4.5vw, 2.85rem);
+      line-height: 1.25;
+      color: var(--ink-main);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 22px;
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+    }
+
+    .month-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .month-pill {
+      text-decoration: none;
+      background: #fff;
+      color: var(--ink-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .month-pill:hover {
+      border-color: var(--xmas-red);
+      color: var(--xmas-red);
+      background: var(--bg-blush);
+      transform: translateY(-2px);
+    }
+
+    /* Timeline / Memory Cards */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-size: 1.5rem;
+      color: var(--ink-main);
+      margin-bottom: 20px;
+    }
+
+    .memory-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-bottom: 42px;
+    }
+
+    .memory-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .memory-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--xmas-green-soft);
+      color: var(--xmas-green);
+    }
+
+    .date-badge.red {
+      background: var(--bg-blush);
+      color: var(--xmas-red);
+    }
+
+    .date-badge.gold {
+      background: var(--gold-soft);
+      color: #9b6908;
+    }
+
+    .cat-stamp {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .memory-title {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-size: 1.35rem;
+      color: var(--ink-main);
+      margin-bottom: 14px;
+    }
+
+    /* Photo Gallery inside Card */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .photo-box {
+      position: relative;
+      background: #faf3ee;
+      border: 2px dashed #e5cfc3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .photo-box:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-fallback {
+      padding: 20px;
+      text-align: center;
+      color: var(--ink-muted);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .photo-box.is-missing {
+      cursor: default;
+    }
+
+    .photo-box.is-missing img {
+      display: none;
+    }
+
+    .photo-box.is-missing .photo-fallback {
+      display: flex;
+    }
+
+    .photo-caption {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      background: #fff9f5;
+      border-top: 1px solid var(--border-soft);
+      padding: 8px 12px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Next Year Wish Card */
+    .next-year-card {
+      background: linear-gradient(135deg, #fff5f2 0%, #ffffff 50%, #eef8f1 100%);
+      border: 2.5px solid var(--xmas-red);
+      border-radius: var(--radius-lg);
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 34px;
+    }
+
+    .next-year-card h2 {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-size: 1.7rem;
+      color: var(--xmas-red);
+      margin-bottom: 10px;
+    }
+
+    .next-year-card p {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--ink-main);
+      margin-bottom: 18px;
+    }
+
+    .wish-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .wish-chip {
+      background: #fff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 10px rgba(73, 41, 29, 0.05);
+    }
+
+    /* Share Box */
+    .share-box {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .share-box h3 {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .share-box p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    textarea.share-msg {
+      width: 100%;
+      min-height: 112px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      font-size: 0.94rem;
+      color: var(--ink-main);
+      background: #fffdfb;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+
+    .toast {
       position: fixed;
-      top: -10vh;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink-main);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-size: 0.92rem;
+      opacity: 0;
       pointer-events: none;
-      z-index: 20;
-      animation: snowFall linear infinite;
-      user-select: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 200;
     }
 
-    .paw-burst {
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
       position: fixed;
-      pointer-events: none;
-      z-index: 40;
-      animation: popPaw 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      inset: 0;
+      background: rgba(25, 16, 13, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 150;
     }
 
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 9px;
+    .lightbox.open {
+      display: flex;
     }
-    ::-webkit-scrollbar-track {
-      background: #FAF3E8;
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 780px;
+      width: 100%;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      text-align: center;
     }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(212, 163, 70, 0.55);
-      border-radius: 9999px;
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 75vh;
+      border-radius: var(--radius-md);
+      object-fit: contain;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(200, 62, 77, 0.65);
+
+    .lightbox-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--xmas-red);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 32px 18px 28px;
+      }
+      .memory-card {
+        padding: 18px;
+      }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-pawPink selection:text-pineDark">
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
-  <!-- Snowflakes Container (toggled via interactive button) -->
-  <div id="snow-layer" aria-hidden="true"></div>
+  <div class="page-wrap">
+    <header class="top-bar">
+      <div class="brand-pill">
+        <span>🐱🎄</span>
+        <span>Meow-ry Christmas · 2026 Annual Review</span>
+      </div>
+      <div class="top-actions">
+        <label class="btn btn-green" for="localPhotoInput" title="If opening locally and images don't auto-load, pick them here">
+          <span>🖼️ Load Local Photos</span>
+        </label>
+        <input type="file" id="localPhotoInput" accept="image/*" multiple hidden />
+        <button class="btn btn-red" type="button" id="copyShareBtn">
+          <span>🐾 Share with Friends</span>
+        </button>
+      </div>
+    </header>
 
-  <!-- Toast Notification Banner (replaces alert()) -->
-  <div id="toast-box" role="status" aria-live="polite"
-       class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-    <div class="flex items-center gap-2.5 bg-pineDark text-cream px-5 py-3 rounded-full shadow-xl border border-gold/50 text-sm sm:text-base">
-      <!-- Cute Cat Paw SVG -->
-      <svg class="w-5 h-5 text-pawPink shrink-0" viewBox="0 0 24 24" fill="currentColor">
-        <circle cx="6.5" cy="8.5" r="2.3" />
-        <circle cx="11" cy="6.2" r="2.3" />
-        <circle cx="15.5" cy="8.5" r="2.3" />
-        <path d="M12 10.5c-3.1 0-5.5 2.2-5.5 4.8 0 1.8 1.5 2.9 3.2 2.9 1 0 1.7-.4 2.3-.4s1.3.4 2.3.4c1.7 0 3.2-1.1 3.2-2.9 0-2.6-2.4-4.8-5.5-4.8z" />
-      </svg>
-      <span id="toast-message">已複製聖誕貓咪祝福語！Meow~</span>
+    <section class="hero">
+      <div class="cat-mascot" role="img" aria-label="Festive Cat">🐱</div>
+      <div class="hero-tag">🎄 CHRISTMAS CAT EDITION · 2026 HIGHLIGHTS 🐾</div>
+      <h1>2026 年度回顧 · 喵嗚聖誕特輯</h1>
+      <p>
+        把今年最溫暖、最難忘的時刻裝進聖誕喵喵小盒子里，分享給一路陪伴、錫我既朋友們！
+      </p>
+      <nav class="month-pills" aria-label="Jump to memories">
+        <a class="month-pill" href="#jan">❄️ 一月 · 東京與 Otter</a>
+        <a class="month-pill" href="#apr">🌱 四月 · 告別與成長</a>
+        <a class="month-pill" href="#aug">🍼 八月 · 升呢做姨姨</a>
+        <a class="month-pill" href="#oct">✈️ 十月 · 大學同學旅行</a>
+        <a class="month-pill" href="#next-year">✨ 明年願望</a>
+      </nav>
+    </section>
+
+    <h2 class="section-heading"><span>🐾</span> <span>今年既重點回憶</span></h2>
+
+    <div class="memory-list">
+      <!-- January -->
+      <article class="memory-card" id="jan">
+        <div class="memory-header">
+          <span class="date-badge">❄️ 一月份 · JANUARY</span>
+          <span class="cat-stamp">🐾 Purr-fect Winter Trip</span>
+        </div>
+        <h3 class="memory-title">一月份同屋企人去東京旅行，同otter互動</h3>
+        <div class="photo-grid">
+          <div class="photo-box" data-filenames="WhatsApp Image 2026-12-13 at 12.07.27 AM.jpeg,WhatsApp Image 2026-12-13 at 12.07.27 AM_2.jpeg">
+            <img src="WhatsApp Image 2026-12-13 at 12.07.27 AM.jpeg" alt="一月份同屋企人去東京旅行，同otter互動" />
+            <div class="photo-fallback">
+              <span style="font-size:2rem;">🦦🐱</span>
+              <strong>東京 Otter 互動合照</strong>
+              <span>WhatsApp Image 2026-12-13 at 12.07.27 AM.jpeg</span>
+            </div>
+            <div class="photo-caption">同屋企人去東京旅行，同超治癒嘅 otter 握手互動！🦦✨</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- April -->
+      <article class="memory-card" id="apr">
+        <div class="memory-header">
+          <span class="date-badge red">🌱 四月份 · APRIL</span>
+          <span class="cat-stamp">🐾 Brave New Paw-step</span>
+        </div>
+        <h3 class="memory-title">四月份離開了一間教識我好多野既公司</h3>
+        <div class="photo-grid">
+          <div class="photo-box" data-filenames="WhatsApp Image 2026-12-13 at 12.09.47 AM.jpeg,WhatsApp Image 2026-12-13 at 12.09.47 AM_2.jpeg">
+            <img src="WhatsApp Image 2026-12-13 at 12.09.47 AM.jpeg" alt="四月份離開了一間教識我好多野既公司" />
+            <div class="photo-fallback">
+              <span style="font-size:2rem;">🏢🐱</span>
+              <strong>四月告別時刻</strong>
+              <span>WhatsApp Image 2026-12-13 at 12.09.47 AM.jpeg</span>
+            </div>
+            <div class="photo-caption">感恩呢間教識我好多野既公司，帶著滿滿收穫展開新篇章！🌱</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- August -->
+      <article class="memory-card" id="aug">
+        <div class="memory-header">
+          <span class="date-badge gold">🍼 八月份 · AUGUST</span>
+          <span class="cat-stamp">🐾 Sweetest Auntie Mode</span>
+        </div>
+        <h3 class="memory-title">8月份 我做姨姨了！</h3>
+        <div class="photo-grid">
+          <div class="photo-box" data-filenames="WhatsApp Image 2026-12-13 at 12.18.50 AM.jpg,WhatsApp Image 2026-12-13 at 12.18.50 AM_2.jpg">
+            <img src="WhatsApp Image 2026-12-13 at 12.18.50 AM.jpg" alt="8月份 我做姨姨了！" />
+            <div class="photo-fallback">
+              <span style="font-size:2rem;">👶🐱</span>
+              <strong>升呢做姨姨合照</strong>
+              <span>WhatsApp Image 2026-12-13 at 12.18.50 AM.jpg</span>
+            </div>
+            <div class="photo-caption">正式升呢做姨姨啦！抱住 BB 嗰一刻心都融化埋 💕</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- October -->
+      <article class="memory-card" id="oct">
+        <div class="memory-header">
+          <span class="date-badge">✈️ 十月份 · OCTOBER</span>
+          <span class="cat-stamp">🐾 Squad Goals Unlocked</span>
+        </div>
+        <h3 class="memory-title">10月份，同大學同學講左好多年既旅行</h3>
+        <div class="photo-grid">
+          <div class="photo-box" data-filenames="WhatsApp Image 2026-12-13 at 12.17.27 AM.jpeg,WhatsApp Image 2026-12-13 at 12.17.27 AM_2.jpeg">
+            <img src="WhatsApp Image 2026-12-13 at 12.17.27 AM.jpeg" alt="10月份，同大學同學講左好多年既旅行" />
+            <div class="photo-fallback">
+              <span style="font-size:2rem;">✈️🐱</span>
+              <strong>大學同學出發合照</strong>
+              <span>WhatsApp Image 2026-12-13 at 12.17.27 AM.jpeg</span>
+            </div>
+            <div class="photo-caption">講左好多年既大學同學旅行終於成行，機場出發即刻開心晒！✈️</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bonus Special Moment -->
+      <article class="memory-card" id="bonus">
+        <div class="memory-header">
+          <span class="date-badge red">💍 SPECIAL MEMORY · 2026</span>
+          <span class="cat-stamp">🐾 Purr-posal &amp; Roses</span>
+        </div>
+        <h3 class="memory-title">2026 璀璨心動時刻</h3>
+        <div class="photo-grid">
+          <div class="photo-box" data-filenames="WhatsApp Image 2026-12-13 at 12.13.45 AM.jpeg,WhatsApp Image 2026-12-13 at 12.13.45 AM_2.jpeg">
+            <img src="WhatsApp Image 2026-12-13 at 12.13.45 AM.jpeg" alt="2026 璀璨心動時刻" />
+            <div class="photo-fallback">
+              <span style="font-size:2rem;">💍🌹</span>
+              <strong>心動紀念合照</strong>
+              <span>WhatsApp Image 2026-12-13 at 12.13.45 AM.jpeg</span>
+            </div>
+            <div class="photo-caption">紅玫瑰與閃閃戒指，為今年添上最浪漫的一頁 ✨</div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Next Year Wish -->
+    <section class="next-year-card" id="next-year">
+      <div style="font-size: 2.2rem; margin-bottom: 8px;">🎄🐱✨</div>
+      <h2>Looking Ahead to Next Year</h2>
+      <p>Next year, filled with love and hope and opportunity.</p>
+      <div class="wish-badges">
+        <span class="wish-chip">❤️ Filled with Love</span>
+        <span class="wish-chip">🌟 Full of Hope</span>
+        <span class="wish-chip">🚀 Brand New Opportunity</span>
+        <span class="wish-chip">🐾 Meow-ry Christmas!</span>
+      </div>
+    </section>
+
+    <!-- Shareable Message for Friends -->
+    <section class="share-box">
+      <h3><span>💌</span> <span>一鍵複製祝福語分享俾朋友</span></h3>
+      <p>可以喺度微調文字，再按掣複製去 WhatsApp / IG 同朋友一齊慶祝聖誕同回顧 2026！</p>
+      <textarea class="share-msg" id="shareTextarea">🎄🐱 Meow-ry Christmas! 2026 年過得好豐富：一月同屋企人去東京同 otter 互動、四月離開教識我好多野既公司、八月升呢做姨姨、十月同大學同學出發講左好多年既旅行！願大家 Next year, filled with love and hope and opportunity. ✨🐾</textarea>
+      <button class="btn btn-red" type="button" id="copyTextBtn">
+        <span>📋 複製分享訊息</span>
+      </button>
+    </section>
+
+    <footer>
+      Made with 🎄, 🐱 &amp; ❤️ for 2026 Annual Review
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Close">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" style="margin-top: 10px; color: var(--ink-muted); font-size: 0.95rem;"></p>
     </div>
   </div>
 
-  <!-- Top Festive Navigation & Interactive Controls -->
-  <header class="sticky top-0 z-30 bg-cream/85 backdrop-blur-md border-b border-gold/25">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2.5 group">
-        <span class="w-9 h-9 rounded-full bg-pawPink/60 border border-gold/50 flex items-center justify-center text-pine group-hover:scale-105 transition-transform">
-          <!-- Cat Ears + Santa Hat Icon SVG -->
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 11V5l4.5 3.2A8.5 8.5 0 0 1 12 7.5c1.2 0 2.4.2 3.5.7L20 5v6" fill="#F7C6CE" />
-            <path d="M5 13c0 4.2 3.1 7 7 7s7-2.8 7-7" fill="#FFFDF9" />
-            <circle cx="9.5" cy="13.5" r="1" fill="#2A2421" />
-            <circle cx="14.5" cy="13.5" r="1" fill="#2A2421" />
-            <path d="M11.2 15.5h1.6l-.8 1z" fill="#C83E4D" stroke="#C83E4D" />
-          </svg>
-        </span>
-        <div>
-          <span class="font-serif font-bold text-pine text-sm sm:text-base tracking-wide">喵嗚聖誕年度回顧</span>
-          <span class="hidden sm:inline text-xs text-muted ml-1.5 font-script text-base">Meow-y Christmas</span>
-        </div>
-      </a>
-
-      <!-- Quick Jump Links on Desktop -->
-      <nav class="hidden md:flex items-center gap-4 text-xs lg:text-sm text-muted font-medium">
-        <a href="#jan-tokyo" class="hover:text-holly transition-colors">1月 東京</a>
-        <a href="#apr-farewell" class="hover:text-holly transition-colors">4月 轉折</a>
-        <a href="#highlight-yes" class="hover:text-holly transition-colors">心動時刻</a>
-        <a href="#aug-auntie" class="hover:text-holly transition-colors">8月 姨姨</a>
-        <a href="#oct-trip" class="hover:text-holly transition-colors">10月 同學遊</a>
-        <a href="#next-year" class="hover:text-holly transition-colors">新一年</a>
-      </nav>
-
-      <!-- Interactive Snow & Chime Controls -->
-      <div class="flex items-center gap-2">
-        <button id="toggle-snow-btn" type="button"
-                class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-creamWarm hover:bg-pawPink/50 text-pine border border-gold/40 flex items-center gap-1.5 transition-all cursor-pointer">
-          <span id="snow-icon">❄️</span>
-          <span id="snow-label">飄雪開</span>
-        </button>
-
-        <button id="chime-btn" type="button"
-                class="bell-interactive px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-holly hover:bg-hollyDark text-cream shadow-sm flex items-center gap-1.5 transition-all cursor-pointer">
-          <svg class="bell-svg w-4 h-4 text-goldLight" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2a2 2 0 0 0-2 2v.34C7.67 5.16 6 7.39 6 10v5l-2 2v1h16v-1l-2-2v-5c0-2.61-1.67-4.84-4-5.66V4a2 2 0 0 0-2-2zm0 20a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22z" />
-          </svg>
-          <span>叮噹喵聲</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20 space-y-14 sm:space-y-20">
-
-    <!-- 1. HERO / HEADER SECTION -->
-    <section class="relative cozy-card p-6 sm:p-10 md:p-12 overflow-hidden shadow-cozy">
-      <!-- Decorative Christmas Cat & Holly SVGs -->
-      <div class="hidden sm:block absolute -top-3 right-6 text-pine/15 pointer-events-none select-none">
-        <svg class="w-36 h-36" viewBox="0 0 120 120" fill="none">
-          <circle cx="60" cy="60" r="46" stroke="#D4A346" stroke-width="2" stroke-dasharray="5 5" />
-          <path d="M36 44L44 24L56 38C58 37.5 62 37.5 64 38L76 24L84 44C89 50 90 58 87 66C83 77 72 84 60 84C48 84 37 77 33 66C30 58 31 50 36 44Z" fill="#F7C6CE" stroke="#1E4D3B" stroke-width="2.5" />
-          <!-- Mini Santa Hat on Cat -->
-          <path d="M44 26C48 12 68 10 76 24L58 29Z" fill="#C83E4D" stroke="#1E4D3B" stroke-width="2" />
-          <circle cx="77" cy="24" r="5" fill="#FFFDF9" stroke="#D4A346" stroke-width="1.8" />
-          <circle cx="49" cy="56" r="3" fill="#2A2421" />
-          <circle cx="71" cy="56" r="3" fill="#2A2421" />
-          <path d="M58 62H62L60 65Z" fill="#C83E4D" />
-          <path d="M53 68C55 71 58 71 60 68C62 71 65 71 67 68" stroke="#2A2421" stroke-width="2" stroke-linecap="round" />
-        </svg>
-      </div>
-
-      <div class="relative z-10 max-w-2xl">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pawPink/55 border border-gold/40 text-pine text-xs sm:text-sm font-medium mb-5">
-          <span>🎄</span>
-          <span>Christmas Edition · 聖誕貓貓限定版</span>
-          <span>🐾</span>
-        </div>
-
-        <p class="font-script text-2xl sm:text-3xl text-holly mb-1">
-          Meow-y Christmas &amp; Annual Review
-        </p>
-        <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-pine leading-tight mb-5">
-          喵嗚聖誕年度回顧
-          <span class="block text-xl sm:text-2xl font-medium text-holly mt-2">
-            把今年最溫暖嘅腳印，打包成聖誕禮物送俾你 ✨
-          </span>
-        </h1>
-
-        <p class="text-muted text-base sm:text-lg leading-relaxed mb-7">
-          今年有好多第一次、好多笑聲，亦有唔少令人心軟同感恩嘅時刻。喺呢個充滿燈飾、暖笠笠毛衣同貓貓呼嚕聲嘅聖誕節，一齊拆開我今年嘅專屬回憶小禮盒，同我分享呢份喜悅啦！
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="#jan-tokyo"
-             class="px-5 py-3 rounded-full bg-pine hover:bg-pineDark text-cream font-medium text-sm sm:text-base shadow-md transition-all flex items-center gap-2">
-            <span>拆開回憶禮盒</span>
-            <span>🎁</span>
-          </a>
-
-          <button id="hero-copy-btn" type="button"
-                  class="px-5 py-3 rounded-full bg-creamWarm hover:bg-pawPink/50 text-pine border border-gold/50 font-medium text-sm sm:text-base transition-all flex items-center gap-2 cursor-pointer">
-            <span>複製分享祝福</span>
-            <span>💌</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Interactive Cat Paw Playground Strip -->
-      <div class="mt-8 pt-6 border-t border-gold/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="flex items-center gap-2 text-xs sm:text-sm text-muted">
-          <span class="inline-block w-2.5 h-2.5 rounded-full bg-holly"></span>
-          <span>小彩蛋：喺頁面任何角落點一下，或者撳下面嘅貓貓肉球，都會彈出可愛肉球印同叮噹聲！</span>
-        </div>
-
-        <div class="flex items-center gap-2.5 self-start sm:self-auto" id="paw-buttons-row">
-          <button type="button" data-paw-msg="喵～聖誕快樂！願你日日都好似貓貓咁瞓得甜！"
-                  class="paw-trigger w-10 h-10 rounded-full bg-pawPink/70 hover:bg-pawPink border border-pawDeep/50 flex items-center justify-center transition-transform active:scale-90 cursor-pointer"
-                  title="點我摸摸肉球 1">
-            <svg class="w-5 h-5 text-hollyDark" viewBox="0 0 24 24" fill="currentColor">
-              <circle cx="6.5" cy="8.5" r="2.3" />
-              <circle cx="11" cy="6.2" r="2.3" />
-              <circle cx="15.5" cy="8.5" r="2.3" />
-              <path d="M12 10.5c-3.1 0-5.5 2.2-5.5 4.8 0 1.8 1.5 2.9 3.2 2.9 1 0 1.7-.4 2.3-.4s1.3.4 2.3.4c1.7 0 3.2-1.1 3.2-2.9 0-2.6-2.4-4.8-5.5-4.8z" />
-            </svg>
-          </button>
-          <button type="button" data-paw-msg="呼嚕呼嚕～今年有你一齊笑一齊行，真係好幸福！"
-                  class="paw-trigger w-10 h-10 rounded-full bg-goldLight/80 hover:bg-goldLight border border-gold/60 flex items-center justify-center transition-transform active:scale-90 cursor-pointer"
-                  title="點我摸摸肉球 2">
-            <svg class="w-5 h-5 text-pine" viewBox="0 0 24 24" fill="currentColor">
-              <circle cx="6.5" cy="8.5" r="2.3" />
-              <circle cx="11" cy="6.2" r="2.3" />
-              <circle cx="15.5" cy="8.5" r="2.3" />
-              <path d="M12 10.5c-3.1 0-5.5 2.2-5.5 4.8 0 1.8 1.5 2.9 3.2 2.9 1 0 1.7-.4 2.3-.4s1.3.4 2.3.4c1.7 0 3.2-1.1 3.2-2.9 0-2.6-2.4-4.8-5.5-4.8z" />
-            </svg>
-          </button>
-          <button type="button" data-paw-msg="叮叮噹～祝你新一年充滿愛、希望同好機會！"
-                  class="paw-trigger w-10 h-10 rounded-full bg-creamWarm hover:bg-pawPink/50 border border-holly/35 flex items-center justify-center transition-transform active:scale-90 cursor-pointer"
-                  title="點我摸摸肉球 3">
-            <svg class="w-5 h-5 text-holly" viewBox="0 0 24 24" fill="currentColor">
-              <circle cx="6.5" cy="8.5" r="2.3" />
-              <circle cx="11" cy="6.2" r="2.3" />
-              <circle cx="15.5" cy="8.5" r="2.3" />
-              <path d="M12 10.5c-3.1 0-5.5 2.2-5.5 4.8 0 1.8 1.5 2.9 3.2 2.9 1 0 1.7-.4 2.3-.4s1.3.4 2.3.4c1.7 0 3.2-1.1 3.2-2.9 0-2.6-2.4-4.8-5.5-4.8z" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Local Photo Uploader Helper Bar (Makes sharing/previewing the 5 photos effortless in browser) -->
-    <section class="bg-creamWarm/90 border border-gold/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="space-y-1">
-        <div class="flex items-center gap-2 text-pine font-bold text-sm sm:text-base">
-          <span>📸</span>
-          <span>相片預覽小幫手（一鍵載入你嘅 5 張回憶相）</span>
-        </div>
-        <p class="text-xs sm:text-sm text-muted">
-          下面每個回憶卡都準備好咗專屬拍立得相框；你可以一次過揀返你嘅 5 張相即時預覽，或者逐張喺相框入面揀相！
-        </p>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <label for="bulk-photo-input"
-               class="px-4 py-2.5 rounded-xl bg-pine hover:bg-pineDark text-cream text-xs sm:text-sm font-medium cursor-pointer transition-colors inline-flex items-center gap-1.5 shadow-sm">
-          <span>選擇相片（最多5張）</span>
-        </label>
-        <input id="bulk-photo-input" type="file" accept="image/*" multiple class="hidden" />
-      </div>
-    </section>
-
-    <!-- TIMELINE / MILESTONES -->
-    <div class="space-y-12 sm:space-y-16">
-
-      <!-- 2. JANUARY: TOKYO FAMILY TRIP & OTTER -->
-      <article id="jan-tokyo" class="cozy-card p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
-        <div class="lg:col-span-6 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pawPink/60 text-pine text-xs sm:text-sm font-bold">
-            <span>🦦</span>
-            <span>JANUARY · 一月份</span>
-          </div>
-
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-pine">
-            同屋企人去東京旅行，同 otter 互動
-          </h2>
-
-          <p class="font-script text-xl text-holly">
-            Tokyo Family Trip &amp; Cozy Otter Encounter
-          </p>
-
-          <p class="text-ink/90 text-base leading-relaxed">
-            一月份同屋企人去東京旅行，同otter互動。坐喺木地板上面，睇住細細粒嘅 otter 伸出毛茸茸小手仔掂住我手心，周圍仲有得意玩具，嗰一刻真係治癒到不得了！
-          </p>
-
-          <div class="p-3.5 rounded-xl bg-creamWarm border border-gold/30 text-xs sm:text-sm text-muted flex items-start gap-2.5">
-            <span class="text-base">🎄</span>
-            <span><strong class="text-pine">聖誕貓貓註腳：</strong>雖然今次係水獺小手仔，但嗰份軟綿綿又專注嘅眼神，完全同貓貓一樣令人融化！</span>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6">
-          <div class="polaroid relative -rotate-1 max-w-md mx-auto" data-photo-slot="otter">
-            <div class="washi-tape bg-pawPink"></div>
-            <div class="photo-frame relative aspect-[4/5] w-full rounded-lg overflow-hidden bg-creamWarm flex flex-col items-center justify-center text-center p-5 border border-dashed border-gold/60">
-              <img alt="一月份同屋企人去東京旅行，同 otter 互動" class="hidden w-full h-full object-cover rounded-lg" />
-              <div class="placeholder-content space-y-3">
-                <div class="w-14 h-14 mx-auto rounded-full bg-pawPink/60 flex items-center justify-center text-2xl">🦦</div>
-                <p class="font-bold text-pine text-sm">相片 1：東京旅行同 Otter 互動</p>
-                <p class="text-xs text-muted leading-relaxed">
-                  參考檔案：<code class="bg-white/80 px-1.5 py-0.5 rounded text-hollyDark">WhatsApp Image 2026-12-13 at 12.07.27 AM.jpeg</code><br />
-                  坐喺木地板同 otter 伸手互動嘅溫馨一刻
-                </p>
-                <label class="inline-block mt-1 px-3.5 py-1.5 rounded-full bg-pine text-cream text-xs font-medium cursor-pointer hover:bg-pineDark transition-colors">
-                  放入此相片
-                  <input type="file" accept="image/*" class="hidden single-photo-input" data-target="otter" />
-                </label>
-              </div>
-            </div>
-            <div class="pt-3 flex items-center justify-between text-xs text-muted">
-              <span class="font-script text-lg text-pine">Jan · Tokyo Family Trip</span>
-              <span>🐾 01 / 2026</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 3. APRIL: FAREWELL & GROWTH AT DELOITTE -->
-      <article id="apr-farewell" class="cozy-card p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
-        <div class="lg:col-span-6 lg:order-2 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-goldLight/80 text-pine text-xs sm:text-sm font-bold">
-            <span>🌱</span>
-            <span>APRIL · 四月份</span>
-          </div>
-
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-pine">
-            離開了一間教識我好多野既公司
-          </h2>
-
-          <p class="font-script text-xl text-holly">
-            Farewell, Gratitude &amp; New Horizons at Deloitte
-          </p>
-
-          <p class="text-ink/90 text-base leading-relaxed">
-            四月份離開了一間教識我好多野既公司。企喺 Deloitte 嘅牆前面張開雙手影低呢張相，心入面除咗唔捨得，更多嘅係感激——感謝每一個挑戰、每一位遇見過嘅同事，令我成為更堅定、更懂得自己想要咩嘅大人。
-          </p>
-
-          <div class="p-3.5 rounded-xl bg-creamWarm border border-gold/30 text-xs sm:text-sm text-muted flex items-start gap-2.5">
-            <span class="text-base">🐱</span>
-            <span><strong class="text-pine">聖誕貓貓註腳：</strong>好似貓貓跳上更高嘅窗台一樣，放低舊腳印，準備迎接更闊嘅風景！</span>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 lg:order-1">
-          <div class="polaroid relative rotate-1 max-w-md mx-auto" data-photo-slot="deloitte">
-            <div class="washi-tape bg-goldLight"></div>
-            <div class="photo-frame relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-creamWarm flex flex-col items-center justify-center text-center p-5 border border-dashed border-gold/60">
-              <img alt="四月份離開了一間教識我好多野既公司 · Deloitte" class="hidden w-full h-full object-cover rounded-lg" />
-              <div class="placeholder-content space-y-3">
-                <div class="w-14 h-14 mx-auto rounded-full bg-goldLight/80 flex items-center justify-center text-2xl">✨</div>
-                <p class="font-bold text-pine text-sm">相片 2：告別與成長（Deloitte）</p>
-                <p class="text-xs text-muted leading-relaxed">
-                  參考檔案：<code class="bg-white/80 px-1.5 py-0.5 rounded text-hollyDark">WhatsApp Image 2026-12-13 at 12.09.47 AM.jpeg</code><br />
-                  喺 Deloitte 牆前張開雙手留念嘅重要里程碑
-                </p>
-                <label class="inline-block mt-1 px-3.5 py-1.5 rounded-full bg-pine text-cream text-xs font-medium cursor-pointer hover:bg-pineDark transition-colors">
-                  放入此相片
-                  <input type="file" accept="image/*" class="hidden single-photo-input" data-target="deloitte" />
-                </label>
-              </div>
-            </div>
-            <div class="pt-3 flex items-center justify-between text-xs text-muted">
-              <span class="font-script text-lg text-pine">Apr · A Chapter of Growth</span>
-              <span>🌿 04 / 2026</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 4. SPECIAL HIGHLIGHT: SAY "YES" TO FOREVER -->
-      <article id="highlight-yes" class="relative rounded-3xl p-6 sm:p-10 border-2 border-gold/60 bg-gradient-to-br from-[#FFFDF9] via-[#FFF6F7] to-[#FAF0DC] shadow-cozy grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
-        <!-- Decorative Corner Badge -->
-        <div class="absolute -top-4 left-6 sm:left-10 px-4 py-1 rounded-full bg-holly text-cream text-xs sm:text-sm font-bold shadow-md flex items-center gap-1.5">
-          <span>💍</span>
-          <span>SPECIAL HIGHLIGHT · 人生心動時刻</span>
-        </div>
-
-        <div class="lg:col-span-6 space-y-4 pt-2 lg:pt-0">
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-hollyDark">
-            Say “Yes” to Forever · 閃閃發亮嘅約定
-          </h2>
-
-          <p class="font-script text-2xl text-pine">
-            “Will you marry me?” — A Heart Full of Warmth
-          </p>
-
-          <p class="text-ink/90 text-base leading-relaxed">
-            喺滿束紅玫瑰、閃爍燈光同「Will you marry me?」心形氣球嘅見證下，戴上閃閃發亮嘅戒指，緊緊牽住彼此嘅手。呢份心動同浪漫，為今年添上最溫柔、最難忘嘅璀璨光芒！
-          </p>
-
-          <div class="p-4 rounded-2xl bg-white/80 border border-pawPink text-xs sm:text-sm text-pine flex items-center gap-3">
-            <span class="text-2xl animate-float">🐈‍⬛</span>
-            <span>如果聖誕老人有隻貓貓小精靈，今次一定係幫我哋繫上最靚嘅紅絲帶！</span>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6">
-          <div class="polaroid relative -rotate-1 max-w-md mx-auto" data-photo-slot="engagement">
-            <div class="washi-tape bg-holly/80"></div>
-            <div class="photo-frame relative aspect-[4/5] w-full rounded-lg overflow-hidden bg-creamWarm flex flex-col items-center justify-center text-center p-5 border border-dashed border-holly/50">
-              <img alt="人生心動時刻 · Will you marry me 求婚與紅玫瑰" class="hidden w-full h-full object-cover rounded-lg" />
-              <div class="placeholder-content space-y-3">
-                <div class="w-14 h-14 mx-auto rounded-full bg-pawPink/70 flex items-center justify-center text-2xl">🌹</div>
-                <p class="font-bold text-hollyDark text-sm">相片 3：人生心動時刻（Say Yes）</p>
-                <p class="text-xs text-muted leading-relaxed">
-                  參考檔案：<code class="bg-white/80 px-1.5 py-0.5 rounded text-hollyDark">WhatsApp Image 2026-12-13 at 12.13.45 AM.jpeg</code><br />
-                  「Will you marry me?」氣球、紅玫瑰同牽手戒指照
-                </p>
-                <label class="inline-block mt-1 px-3.5 py-1.5 rounded-full bg-holly text-cream text-xs font-medium cursor-pointer hover:bg-hollyDark transition-colors">
-                  放入此相片
-                  <input type="file" accept="image/*" class="hidden single-photo-input" data-target="engagement" />
-                </label>
-              </div>
-            </div>
-            <div class="pt-3 flex items-center justify-between text-xs text-muted">
-              <span class="font-script text-lg text-hollyDark">Will You Marry Me? ♥</span>
-              <span>✨ Forever &amp; Always</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 5. AUGUST: BECAME AN AUNTIE (BABY JULIUS) -->
-      <article id="aug-auntie" class="cozy-card p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
-        <div class="lg:col-span-6 lg:order-2 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pawPink/65 text-pine text-xs sm:text-sm font-bold">
-            <span>🍼</span>
-            <span>AUGUST · 八月份</span>
-          </div>
-
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-pine">
-            8月份 我做姨姨了！
-          </h2>
-
-          <p class="font-script text-xl text-holly">
-            Officially Auntie Mode · Welcome Baby Julius!
-          </p>
-
-          <p class="text-ink/90 text-base leading-relaxed">
-            8月份 我做姨姨了！抱住軟綿綿、眼仔碌碌嘅 Julius，喺「Julius Happy 100 Days」氣球同毛公仔包圍下影低呢張相，第一次解鎖「姨姨」呢個超甜新身份，個心簡直溶化晒！
-          </p>
-
-          <div class="p-3.5 rounded-xl bg-creamWarm border border-gold/30 text-xs sm:text-sm text-muted flex items-start gap-2.5">
-            <span class="text-base">🎁</span>
-            <span><strong class="text-pine">姨姨聖誕願望：</strong>祝 Julius 精靈健康、日日笑口常開，姨姨會繼續做你最錫你嘅聖誕小精靈！</span>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 lg:order-1">
-          <div class="polaroid relative rotate-1 max-w-md mx-auto" data-photo-slot="julius">
-            <div class="washi-tape bg-pawPink"></div>
-            <div class="photo-frame relative aspect-[4/5] w-full rounded-lg overflow-hidden bg-creamWarm flex flex-col items-center justify-center text-center p-5 border border-dashed border-gold/60">
-              <img alt="8月份 我做姨姨了 · Julius Happy 100 Days" class="hidden w-full h-full object-cover rounded-lg" />
-              <div class="placeholder-content space-y-3">
-                <div class="w-14 h-14 mx-auto rounded-full bg-pawPink/60 flex items-center justify-center text-2xl">🧸</div>
-                <p class="font-bold text-pine text-sm">相片 4：做姨姨啦（Baby Julius）</p>
-                <p class="text-xs text-muted leading-relaxed">
-                  參考檔案：<code class="bg-white/80 px-1.5 py-0.5 rounded text-hollyDark">WhatsApp Image 2026-12-13 at 12.18.50 AM.jpg</code><br />
-                  抱住 Julius 喺 Happy 100 Days 佈景前合照
-                </p>
-                <label class="inline-block mt-1 px-3.5 py-1.5 rounded-full bg-pine text-cream text-xs font-medium cursor-pointer hover:bg-pineDark transition-colors">
-                  放入此相片
-                  <input type="file" accept="image/*" class="hidden single-photo-input" data-target="julius" />
-                </label>
-              </div>
-            </div>
-            <div class="pt-3 flex items-center justify-between text-xs text-muted">
-              <span class="font-script text-lg text-pine">Aug · Auntie &amp; Julius</span>
-              <span>🎈 08 / 2026</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 6. OCTOBER: LONG-AWAITED UNI FRIENDS TRIP -->
-      <article id="oct-trip" class="cozy-card p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
-        <div class="lg:col-span-6 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pine/15 text-pine text-xs sm:text-sm font-bold">
-            <span>✈️</span>
-            <span>OCTOBER · 十月份</span>
-          </div>
-
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-pine">
-            10月份，同大學同學講左好多年既旅行
-          </h2>
-
-          <p class="font-script text-xl text-holly">
-            Finally Boarding Together · Gate 219 to Osaka/Kansai
-          </p>
-
-          <p class="text-ink/90 text-base leading-relaxed">
-            10月份，同大學同學講左好多年既旅行終於成真！企喺 219 號登機閘口準備搭 UO 810 飛去大阪關西嗰一刻，由「傾咗好多年」變成「一齊出發」，笑聲同默契完全無變過！
-          </p>
-
-          <div class="p-3.5 rounded-xl bg-creamWarm border border-gold/30 text-xs sm:text-sm text-muted flex items-start gap-2.5">
-            <span class="text-base">🐾</span>
-            <span><strong class="text-pine">聖誕貓貓註腳：</strong>無論幾忙、過咗幾多年，真正啱傾嘅老友記永遠喺同一條航線上！</span>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6">
-          <div class="polaroid relative -rotate-1 max-w-md mx-auto" data-photo-slot="friends">
-            <div class="washi-tape bg-pine/40"></div>
-            <div class="photo-frame relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-creamWarm flex flex-col items-center justify-center text-center p-5 border border-dashed border-gold/60">
-              <img alt="10月份 同大學同學講左好多年既旅行 · Gate 219 UO 810" class="hidden w-full h-full object-cover rounded-lg" />
-              <div class="placeholder-content space-y-3">
-                <div class="w-14 h-14 mx-auto rounded-full bg-pine/15 flex items-center justify-center text-2xl">🛫</div>
-                <p class="font-bold text-pine text-sm">相片 5：大學同學旅行出發</p>
-                <p class="text-xs text-muted leading-relaxed">
-                  參考檔案：<code class="bg-white/80 px-1.5 py-0.5 rounded text-hollyDark">WhatsApp Image 2026-12-13 at 12.17.27 AM.jpeg</code><br />
-                  219 閘口 UO 810 香港往大阪關西登機合照
-                </p>
-                <label class="inline-block mt-1 px-3.5 py-1.5 rounded-full bg-pine text-cream text-xs font-medium cursor-pointer hover:bg-pineDark transition-colors">
-                  放入此相片
-                  <input type="file" accept="image/*" class="hidden single-photo-input" data-target="friends" />
-                </label>
-              </div>
-            </div>
-            <div class="pt-3 flex items-center justify-between text-xs text-muted">
-              <span class="font-script text-lg text-pine">Oct · Gate 219 Crew</span>
-              <span>✈️ 10 / 2026</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-    </div>
-
-    <!-- 7. LOOKING AHEAD TO NEXT YEAR · 新一年展望 -->
-    <section id="next-year" class="relative cozy-card p-7 sm:p-11 border-2 border-pine/25 overflow-hidden">
-      <!-- Festive Christmas Tree & Cat SVG -->
-      <div class="hidden md:block absolute right-8 bottom-6 opacity-90 select-none pointer-events-none">
-        <svg class="w-36 h-44" viewBox="0 0 140 170" fill="none">
-          <!-- Star on top -->
-          <polygon points="70,8 74,18 85,18 76,25 79,36 70,29 61,36 64,25 55,18 66,18" fill="#D4A346" />
-          <!-- Tree tiers -->
-          <polygon points="70,34 38,76 102,76" fill="#1E4D3B" />
-          <polygon points="70,60 28,112 112,112" fill="#255D48" />
-          <polygon points="70,88 20,145 120,145" fill="#1E4D3B" />
-          <!-- Trunk -->
-          <rect x="60" y="145" width="20" height="16" rx="3" fill="#6E4730" />
-          <!-- Ornaments -->
-          <circle cx="56" cy="66" r="5" fill="#C83E4D" />
-          <circle cx="84" cy="70" r="5" fill="#F7C6CE" />
-          <circle cx="46" cy="102" r="5.5" fill="#D4A346" />
-          <circle cx="88" cy="100" r="5.5" fill="#C83E4D" />
-          <circle cx="66" cy="126" r="5" fill="#F3DFB0" />
-          <!-- Cute Cat sitting beside tree -->
-          <circle cx="114" cy="146" r="12" fill="#F7C6CE" stroke="#1E4D3B" stroke-width="2" />
-          <polygon points="104,137 106,127 112,135" fill="#F7C6CE" stroke="#1E4D3B" stroke-width="2" />
-          <polygon points="124,137 122,127 116,135" fill="#F7C6CE" stroke="#1E4D3B" stroke-width="2" />
-          <circle cx="110" cy="145" r="1.5" fill="#2A2421" />
-          <circle cx="118" cy="145" r="1.5" fill="#2A2421" />
-        </svg>
-      </div>
-
-      <div class="max-w-2xl relative z-10">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-goldLight text-pine text-xs sm:text-sm font-bold mb-4">
-          <span>🌟</span>
-          <span>NEXT YEAR · 新一年展望</span>
-        </div>
-
-        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-pine mb-3">
-          新一年展望 · 帶著貓貓嘅勇敢與溫柔出發
-        </h2>
-
-        <blockquote class="font-script text-2xl sm:text-3xl text-hollyDark bg-creamWarm/90 border-l-4 border-gold px-4 py-3 rounded-r-xl mb-5">
-          “Next year, filled with love and hope and opportunity.”
-        </blockquote>
-
-        <p class="text-ink/90 text-base sm:text-lg leading-relaxed mb-6">
-          願新一年充滿<strong>愛（Love）</strong>、<strong>希望（Hope）</strong>同<strong>機會（Opportunity）</strong>！無論係身邊嘅家人、老友記，定係每一個未知嘅小冒險，都希望我哋可以似貓貓咁，喺陽光下伸個懶腰、對世界保持好奇，亦緊緊捉住屬於自己嘅幸福。
-        </p>
-
-        <!-- Three Pillars Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div class="p-4 rounded-2xl bg-creamWarm border border-pawPink/70">
-            <div class="text-xl mb-1">❤️ Love</div>
-            <p class="text-xs sm:text-sm text-muted">珍惜每一次相聚、每一句問候同每一份心動。</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-creamWarm border border-gold/40">
-            <div class="text-xl mb-1">✨ Hope</div>
-            <p class="text-xs sm:text-sm text-muted">每一個冬夜過後，總有暖笠笠嘅晨光同聖誕星光。</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-creamWarm border border-pine/25">
-            <div class="text-xl mb-1">🐾 Opportunity</div>
-            <p class="text-xs sm:text-sm text-muted">勇敢踏出每一步，解鎖更多精彩嘅新篇章。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. SHAREABLE FOOTER -->
-    <footer class="cozy-card p-7 sm:p-10 text-center space-y-6 bg-gradient-to-b from-cream to-creamWarm">
-      <div class="flex justify-center items-center gap-2 text-2xl">
-        <span>🎄</span>
-        <span>🐱</span>
-        <span>❄️</span>
-        <span>🐈</span>
-        <span>🎁</span>
-      </div>
-
-      <div class="max-w-xl mx-auto space-y-2">
-        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-pine">
-          Meow-y Christmas &amp; Happy New Year!
-        </h3>
-        <p class="text-muted text-sm sm:text-base leading-relaxed">
-          多謝你今年陪我經歷過嘅每一段風景。撳下面粒掣就可以一鍵複製聖誕祝福，快啲 share 俾朋友一齊開心啦！
-        </p>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <button id="footer-copy-btn" type="button"
-                class="px-6 py-3.5 rounded-full bg-holly hover:bg-hollyDark text-cream font-bold text-sm sm:text-base shadow-md transition-all flex items-center gap-2 cursor-pointer">
-          <span>📋</span>
-          <span>複製分享祝福 / Copy Greeting</span>
-        </button>
-
-        <a href="#top"
-           class="px-5 py-3.5 rounded-full bg-white hover:bg-pawPink/40 text-pine border border-gold/50 font-medium text-sm sm:text-base transition-all">
-          返去頂部 ↑
-        </a>
-      </div>
-
-      <p class="text-xs text-muted pt-2">
-        Handmade with 🐾 &amp; Christmas warmth · Next year, filled with love and hope and opportunity.
-      </p>
-    </footer>
-
-  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    (function () {
-      'use strict';
-
-      // Shareable greeting text combining milestones and next-year wish
-      const shareGreetingText = [
-        '🎄🐱 Meow-y Christmas & 2026 年度回顧 · 喵嗚聖誕小禮盒 🐾',
-        '✨ 1月：同屋企人去東京旅行，同 otter 互動',
-        '🌱 4月：離開了一間教識我好多野既公司（Deloitte）',
-        '💍 心動時刻：Say “Yes” to Forever！',
-        '🍼 8月：我做姨姨了！（Baby Julius 100 Days）',
-        '✈️ 10月：同大學同學講左好多年既旅行（Gate 219 飛大阪關西）',
-        '🌟 Next year, filled with love and hope and opportunity.',
-        '祝大家聖誕快樂、身體健康、新一年充滿愛、希望同好機會！喵～❤️'
-      ].join('\n');
-
-      // Toast notification helper (avoids alert())
-      const toastBox = document.getElementById('toast-box');
-      const toastMessage = document.getElementById('toast-message');
-      let toastTimer = null;
-
-      function showToast(message) {
-        if (!toastBox || !toastMessage) return;
-        toastMessage.textContent = message;
-        toastBox.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
-        toastBox.classList.add('opacity-100', 'translate-y-0');
-
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastBox.classList.remove('opacity-100', 'translate-y-0');
-          toastBox.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
-        }, 2800);
-      }
-
-      // Copy greeting to clipboard using execCommand fallback for iFrame compatibility
-      function copyGreeting() {
-        try {
-          const tempTextarea = document.createElement('textarea');
-          tempTextarea.value = shareGreetingText;
-          tempTextarea.setAttribute('readonly', '');
-          tempTextarea.style.position = 'fixed';
-          tempTextarea.style.left = '-9999px';
-          document.body.appendChild(tempTextarea);
-          tempTextarea.select();
-          const copied = document.execCommand('copy');
-          document.body.removeChild(tempTextarea);
-
-          if (copied) {
-            showToast('已複製聖誕貓貓祝福語，快啲貼上分享俾朋友啦！🐾');
-          } else {
-            showToast('未能自動複製，你可以手動選取文字分享～');
-          }
-        } catch (err) {
-          showToast('複製時遇到小狀況，歡迎直接截圖或分享呢頁！');
-        }
-      }
-
-      ['hero-copy-btn', 'footer-copy-btn'].forEach((id) => {
-        const btn = document.getElementById(id);
-        if (btn) {
-          btn.addEventListener('click', copyGreeting);
-        }
-      });
-
-      // Web Audio API gentle Christmas bell + cute meow-like chime (no external audio files)
-      let audioCtx = null;
-      function playFestiveChime() {
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) {
-            showToast('叮噹～喵嗚！聖誕快樂！🔔🐱');
-            return;
-          }
-          if (!audioCtx) {
-            audioCtx = new AudioContextClass();
-          }
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-          }
-
-          const now = audioCtx.currentTime;
-          // Play a sweet 3-note festive bell arpeggio (C5 - E5 - G5)
-          const notes = [523.25, 659.25, 783.99];
-          notes.forEach((freq, idx) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
-
-            gain.gain.setValueAtTime(0.001, now + idx * 0.11);
-            gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.11 + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.11 + 0.55);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-
-            osc.start(now + idx * 0.11);
-            osc.stop(now + idx * 0.11 + 0.58);
-          });
-
-          showToast('叮叮噹～喵！祝你聖誕暖笠笠、幸福滿滿！🔔🐾');
-        } catch (err) {
-          showToast('叮叮噹～喵！聖誕快樂！🔔🐾');
-        }
-      }
-
-      const chimeBtn = document.getElementById('chime-btn');
-      if (chimeBtn) {
-        chimeBtn.addEventListener('click', playFestiveChime);
-      }
-
-      // Snowflakes generator & toggle
-      const snowLayer = document.getElementById('snow-layer');
-      const toggleSnowBtn = document.getElementById('toggle-snow-btn');
-      const snowIcon = document.getElementById('snow-icon');
-      const snowLabel = document.getElementById('snow-label');
-      let snowEnabled = true;
-
-      function createSnowflakes() {
-        if (!snowLayer) return;
-        snowLayer.innerHTML = '';
-        const glyphs = ['❄️', '❅', '✦', '🐾'];
-        const count = window.innerWidth < 640 ? 14 : 24;
-
-        for (let i = 0; i < count; i++) {
-          const flake = document.createElement('span');
-          const glyph = glyphs[i % glyphs.length];
-          flake.textContent = glyph;
-          flake.className = 'snowflake';
-          flake.style.left = `${Math.random() * 100}vw`;
-          flake.style.fontSize = glyph === '🐾' ? `${12 + Math.random() * 6}px` : `${12 + Math.random() * 12}px`;
-          flake.style.opacity = `${0.35 + Math.random() * 0.45}`;
-          flake.style.animationDuration = `${8 + Math.random() * 10}s`;
-          flake.style.animationDelay = `-${Math.random() * 10}s`;
-          snowLayer.appendChild(flake);
-        }
-      }
-
-      createSnowflakes();
-
-      if (toggleSnowBtn) {
-        toggleSnowBtn.addEventListener('click', () => {
-          snowEnabled = !snowEnabled;
-          if (snowLayer) {
-            snowLayer.style.display = snowEnabled ? 'block' : 'none';
-          }
-          if (snowIcon) snowIcon.textContent = snowEnabled ? '❄️' : '🌙';
-          if (snowLabel) snowLabel.textContent = snowEnabled ? '飄雪開' : '飄雪關';
-          showToast(snowEnabled ? '已經為你灑上聖誕小雪花同貓腳印！❄️' : '已暫停飄雪，留返安靜暖笠笠嘅氣氛～');
-        });
-      }
-
-      // Paw buttons with special messages + floating paw burst on page click
-      document.querySelectorAll('.paw-trigger').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const msg = btn.getAttribute('data-paw-msg') || '喵～聖誕快樂！🐾';
-          showToast(msg);
-          spawnPawBurst(e.clientX, e.clientY);
-        });
-      });
-
-      function spawnPawBurst(x, y) {
-        if (typeof x !== 'number' || typeof y !== 'number' || (x === 0 && y === 0)) return;
-        const burst = document.createElement('div');
-        burst.className = 'paw-burst text-xl select-none';
-        burst.style.left = `${x - 12}px`;
-        burst.style.top = `${y - 12}px`;
-        burst.textContent = '🐾';
-        document.body.appendChild(burst);
-
-        setTimeout(() => {
-          if (burst.parentNode) {
-            burst.parentNode.removeChild(burst);
-          }
-        }, 780);
-      }
-
-      document.addEventListener('click', (e) => {
-        // Avoid spawning extra paw burst when clicking interactive buttons/inputs/links
-        const tag = e.target.tagName.toLowerCase();
-        if (tag === 'button' || tag === 'a' || tag === 'input' || tag === 'label') return;
-        spawnPawBurst(e.clientX, e.clientY);
-      });
-
-      // Photo slot loader helper (supports single slot & bulk selection up to 5 photos)
-      const slotOrder = ['otter', 'deloitte', 'engagement', 'julius', 'friends'];
-
-      function applyImageToSlot(slotKey, file) {
-        if (!file || !file.type.startsWith('image/')) return;
-        const slotEl = document.querySelector(`[data-photo-slot="${slotKey}"]`);
-        if (!slotEl) return;
-
-        const imgEl = slotEl.querySelector('img');
-        const placeholderEl = slotEl.querySelector('.placeholder-content');
-        const frameEl = slotEl.querySelector('.photo-frame');
-
-        if (!imgEl) return;
-
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          imgEl.src = event.target.result;
-          imgEl.classList.remove('hidden');
-          if (placeholderEl) {
-            placeholderEl.classList.add('hidden');
-          }
-          if (frameEl) {
-            frameEl.classList.remove('p-5', 'border-dashed', 'border-gold/60', 'border-holly/50');
-          }
-        };
-        reader.readAsDataURL(file);
-      }
-
-      // Single photo input listeners
-      document.querySelectorAll('.single-photo-input').forEach((input) => {
-        input.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          const targetKey = input.getAttribute('data-target');
-          if (file && targetKey) {
-            applyImageToSlot(targetKey, file);
-            showToast('相片已經放好入拍立得相框啦！📸');
-          }
-        });
-      });
-
-      // Bulk photo input listener (fills slots in order)
-      const bulkInput = document.getElementById('bulk-photo-input');
-      if (bulkInput) {
-        bulkInput.addEventListener('change', (e) => {
-          const files = Array.from(e.target.files || []).slice(0, slotOrder.length);
-          if (files.length === 0) return;
-
-          files.forEach((file, idx) => {
-            applyImageToSlot(slotOrder[idx], file);
-          });
-          showToast(`已載入 ${files.length} 張回憶相片！成個年度回顧靚晒啦 ✨`);
-        });
+    // 1. Subtle falling snow + cat paw flakes
+    (function createSnow() {
+      const layer = document.getElementById("snowLayer");
+      const glyphs = ["❄", "🐾", "✨", "❅"];
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement("span");
+        span.className = "flake";
+        span.textContent = glyphs[i % glyphs.length];
+        span.style.left = (Math.random() * 100).toFixed(2) + "%";
+        span.style.fontSize = (12 + Math.random() * 12).toFixed(0) + "px";
+        const duration = 9 + Math.random() * 10;
+        span.style.animationDuration = duration.toFixed(1) + "s";
+        span.style.animationDelay = (-Math.random() * duration).toFixed(1) + "s";
+        layer.appendChild(span);
       }
     })();
+
+    const toastEl = document.getElementById("toast");
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    // 2. Image load fallback & candidate filename support
+    document.querySelectorAll(".photo-box").forEach((box) => {
+      const img = box.querySelector("img");
+      const candidates = (box.dataset.filenames || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      let idx = 0;
+
+      img.addEventListener("load", () => {
+        box.classList.remove("is-missing");
+      });
+
+      img.addEventListener("error", () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          img.src = candidates[idx];
+        } else {
+          box.classList.add("is-missing");
+        }
+      });
+
+      // Click to enlarge if photo loaded
+      box.addEventListener("click", () => {
+        if (box.classList.contains("is-missing")) return;
+        const caption = box.querySelector(".photo-caption")?.textContent || "";
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = caption;
+        lightbox.classList.add("open");
+      });
+    });
+
+    // 3. Allow user to pick local image files if viewing from another folder
+    const localPhotoInput = document.getElementById("localPhotoInput");
+    localPhotoInput.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      let matched = 0;
+
+      files.forEach((file) => {
+        const lowerName = file.name.toLowerCase();
+        document.querySelectorAll(".photo-box").forEach((box) => {
+          const candidates = (box.dataset.filenames || "")
+            .split(",")
+            .map((s) => s.trim().toLowerCase());
+          if (candidates.includes(lowerName)) {
+            const img = box.querySelector("img");
+            img.src = URL.createObjectURL(file);
+            box.classList.remove("is-missing");
+            matched += 1;
+          }
+        });
+      });
+
+      if (matched > 0) {
+        showToast(`已載入 ${matched} 張相片 🐾✨`);
+      } else {
+        showToast("請選擇對應嘅相片檔名 (WhatsApp Image...) 🐱");
+      }
+    });
+
+    // 4. Lightbox controls
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    lightboxClose.addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
+    });
+
+    // 5. Share / copy greeting buttons
+    const shareTextarea = document.getElementById("shareTextarea");
+    async function copyGreeting() {
+      const text = shareTextarea.value.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已複製祝福訊息！快啲 Share 俾朋友啦 🎄🐱");
+      } catch {
+        shareTextarea.select();
+        document.execCommand("copy");
+        showToast("已複製祝福訊息！🎄🐱");
+      }
+    }
+
+    document.getElementById("copyShareBtn").addEventListener("click", () => {
+      document.querySelector(".share-box").scrollIntoView({ behavior: "smooth" });
+      copyGreeting();
+    });
+    document.getElementById("copyTextBtn").addEventListener("click", copyGreeting);
   </script>
 </body>
 </html>
